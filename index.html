@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas — Office Holiday Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Multi-layer Snowfall & Fireworks Canvases -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Quiet Night Sky, Stars, Aurora & Moon -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="stars-layer" id="stars-layer"></div>
+    <div class="moon"></div>
+  </div>
+
+  <!-- Top Christmas Fairy Lights -->
+  <div class="fairy-lights" id="fairy-lights" aria-hidden="true"></div>
+
+  <!-- Drifting Clouds Layer -->
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+  </div>
+
+  <!-- Cozy Village Silhouette with Glowing Windows & Waving Snowman -->
+  <div class="horizon-scenery" aria-hidden="true">
+    <svg class="village-svg" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant Snowy Hills -->
+      <path d="M0 150 Q260 95 520 145 T1040 135 T1440 150 L1440 200 L0 200 Z" fill="#0d223d" />
+      <path d="M0 170 Q360 130 740 165 T1440 160 L1440 200 L0 200 Z" fill="#e2e8f0" opacity="0.18" />
+
+      <!-- Left Village Cottages -->
+      <g class="cottage" transform="translate(70, 96)">
+        <rect x="0" y="28" width="66" height="46" fill="#1e293b" />
+        <polygon points="-6,28 33,0 72,28" fill="#334155" />
+        <rect x="12" y="40" width="14" height="14" rx="2" class="glow-window" />
+        <rect x="40" y="40" width="14" height="14" rx="2" class="glow-window delay-1" />
+      </g>
+      <g class="cottage" transform="translate(154, 108)">
+        <rect x="0" y="24" width="54" height="40" fill="#172554" />
+        <polygon points="-5,24 27,2 59,24" fill="#334155" />
+        <rect x="10" y="34" width="12" height="12" rx="2" class="glow-window delay-2" />
+        <rect x="32" y="34" width="12" height="12" rx="2" class="glow-window" />
+      </g>
+      <g class="cottage" transform="translate(230, 86)">
+        <rect x="0" y="32" width="76" height="52" fill="#1e293b" />
+        <polygon points="-6,32 38,0 82,32" fill="#475569" />
+        <rect x="14" y="44" width="14" height="16" rx="2" class="glow-window delay-1" />
+        <rect x="48" y="44" width="14" height="16" rx="2" class="glow-window delay-2" />
+        <rect x="32" y="58" width="12" height="26" fill="#7c2d12" />
+      </g>
+
+      <!-- Right Village Cottages & Church Spire -->
+      <g class="cottage" transform="translate(1110, 96)">
+        <rect x="0" y="28" width="70" height="46" fill="#1e293b" />
+        <polygon points="-6,28 35,0 76,28" fill="#334155" />
+        <rect x="14" y="40" width="14" height="14" rx="2" class="glow-window delay-2" />
+        <rect x="42" y="40" width="14" height="14" rx="2" class="glow-window" />
+      </g>
+      <g class="cottage" transform="translate(1200, 74)">
+        <rect x="12" y="38" width="52" height="58" fill="#172554" />
+        <polygon points="8,38 38,0 68,38" fill="#475569" />
+        <rect x="31" y="52" width="14" height="18" rx="7" class="glow-window delay-1" />
+      </g>
+      <g class="cottage" transform="translate(1284, 106)">
+        <rect x="0" y="24" width="60" height="42" fill="#1e293b" />
+        <polygon points="-5,24 30,0 65,24" fill="#334155" />
+        <rect x="12" y="36" width="12" height="12" rx="2" class="glow-window" />
+        <rect x="36" y="36" width="12" height="12" rx="2" class="glow-window delay-2" />
+      </g>
+    </svg>
+
+    <!-- Waving Snowman -->
+    <div class="snowman-wrap">
+      <svg class="snowman-svg" viewBox="0 0 120 140" width="105" height="122" xmlns="http://www.w3.org/2000/svg">
+        <!-- Bottom & Middle Snowballs -->
+        <circle cx="60" cy="105" r="26" fill="#f8fafc" />
+        <circle cx="60" cy="68" r="19" fill="#f8fafc" />
+        <!-- Head -->
+        <circle cx="60" cy="39" r="14" fill="#ffffff" />
+        <!-- Top Hat -->
+        <rect x="42" y="24" width="36" height="4" rx="2" fill="#0f172a" />
+        <rect x="48" y="8" width="24" height="17" rx="2" fill="#1e293b" />
+        <rect x="48" y="21" width="24" height="3" fill="#dc2626" />
+        <!-- Eyes, Carrot Nose & Smile -->
+        <circle cx="55" cy="36" r="1.8" fill="#0f172a" />
+        <circle cx="65" cy="36" r="1.8" fill="#0f172a" />
+        <polygon points="60,39 73,42 60,44" fill="#f97316" />
+        <path d="M54 46 Q60 51 66 46" stroke="#0f172a" stroke-width="1.6" fill="none" stroke-linecap="round" />
+        <!-- Scarf -->
+        <rect x="46" y="50" width="28" height="6" rx="3" fill="#dc2626" />
+        <path d="M64 55 L70 72 L62 72 L58 55 Z" fill="#b91c1c" />
+        <!-- Buttons -->
+        <circle cx="60" cy="65" r="2" fill="#0f172a" />
+        <circle cx="60" cy="74" r="2" fill="#0f172a" />
+        <!-- Left Twig Arm -->
+        <path d="M42 66 L22 56 M28 59 L23 50" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+        <!-- Right Waving Twig Arm -->
+        <g class="snowman-arm">
+          <path d="M78 66 L98 44 M92 50 L102 48" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Quiet Night Sky Welcome Curtain -->
+  <div class="welcome-curtain" id="welcome-curtain">
+    <div class="welcome-card">
+      <div class="welcome-bells" aria-hidden="true">🌙✨🛷</div>
+      <p class="welcome-eyebrow" id="welcome-company">Our Office Family</p>
+      <h1 class="welcome-title" id="welcome-title">A Quiet Christmas Night</h1>
+      <p class="welcome-subtitle" id="welcome-subtitle">
+        Watch Santa cross the clouds, drop a glowing gift, and light up our office Christmas tree from bottom to top.
+      </p>
+      <button class="btn-enter" id="btn-enter" type="button">
+        <span class="btn-bell-icon">🔔</span>
+        <span>Begin the Magic</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Santa Claus Sleigh Flying Through Clouds & Dropping Gift -->
+  <div class="santa-stage" id="santa-stage" aria-hidden="true">
+    <div class="santa-flight" id="santa-flight">
+      <div class="stardust-trail"></div>
+      <svg class="santa-svg" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg">
+        <path d="M165 92 Q250 75 335 88" stroke="#fde68a" stroke-width="2" fill="none" stroke-dasharray="4 3" />
+        <path d="M165 96 Q290 88 430 84" stroke="#fde68a" stroke-width="1.6" fill="none" opacity="0.8" />
+        <g transform="translate(410, 48)">
+          <ellipse cx="42" cy="40" rx="22" ry="12" fill="#7c4a2d" />
+          <path d="M56 34 L66 18 L74 20 L68 38 Z" fill="#7c4a2d" />
+          <circle cx="72" cy="18" r="7" fill="#8b5435" />
+          <circle cx="80" cy="19" r="4" fill="#ff2a2a" />
+          <circle cx="80" cy="19" r="9" fill="#ff2a2a" opacity="0.35" />
+          <path d="M68 12 L64 2 M66 7 L72 4 M64 13 L58 5" stroke="#d6b48c" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M26 48 L12 64 M34 50 L26 68 M54 48 L68 62 M58 46 L74 56" stroke="#633921" stroke-width="4" stroke-linecap="round" />
+        </g>
+        <g transform="translate(310, 56)">
+          <ellipse cx="42" cy="40" rx="22" ry="12" fill="#6d3f26" />
+          <path d="M56 34 L66 18 L74 20 L68 38 Z" fill="#6d3f26" />
+          <circle cx="72" cy="18" r="7" fill="#7c4a2d" />
+          <path d="M68 12 L64 2 M66 7 L72 4" stroke="#d6b48c" stroke-width="2" stroke-linecap="round" />
+          <path d="M26 48 L14 64 M34 50 L28 66 M54 48 L66 62 M58 46 L72 56" stroke="#532f1b" stroke-width="4" stroke-linecap="round" />
+        </g>
+        <g transform="translate(215, 62)">
+          <ellipse cx="42" cy="40" rx="21" ry="11" fill="#7c4a2d" />
+          <path d="M56 34 L66 18 L74 20 L68 38 Z" fill="#7c4a2d" />
+          <circle cx="72" cy="18" r="6.5" fill="#8b5435" />
+          <path d="M68 12 L64 2 M66 7 L72 4" stroke="#d6b48c" stroke-width="2" stroke-linecap="round" />
+          <path d="M26 48 L14 64 M34 50 L28 66 M54 48 L66 62 M58 46 L72 56" stroke="#633921" stroke-width="4" stroke-linecap="round" />
+        </g>
+        <g transform="translate(30, 38)">
+          <circle cx="52" cy="50" r="22" fill="#991b1b" />
+          <rect x="40" y="28" width="12" height="14" rx="2" fill="#fbbf24" transform="rotate(-12 40 28)" />
+          <rect x="55" y="26" width="12" height="14" rx="2" fill="#10b981" transform="rotate(10 55 26)" />
+          <circle cx="96" cy="50" r="18" fill="#dc2626" />
+          <circle cx="98" cy="30" r="11" fill="#fde2c4" />
+          <path d="M87 33 Q98 48 109 33 Z" fill="#ffffff" />
+          <path d="M86 24 Q98 6 112 22 L86 24 Z" fill="#dc2626" />
+          <rect x="85" y="21" width="27" height="5" rx="2.5" fill="#ffffff" />
+          <circle cx="84" cy="16" r="4" fill="#ffffff" />
+          <path d="M108 44 L128 28" stroke="#dc2626" stroke-width="7" stroke-linecap="round" />
+          <circle cx="130" cy="26" r="4.5" fill="#ffffff" />
+          <path d="M25 58 Q30 92 75 92 L125 92 Q145 92 150 66 L132 66 Q126 78 108 78 L64 78 Q46 78 40 58 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="3" />
+          <path d="M16 104 L144 104 Q162 104 166 88" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M48 92 L48 104 M112 92 L112 104" stroke="#fbbf24" stroke-width="3.5" />
+        </g>
+      </svg>
+    </div>
+    <!-- Falling Gift Dropped by Santa -->
+    <div class="falling-gift" id="falling-gift">🎁</div>
+  </div>
+
+  <!-- Hidden Elves Scattered Around the Page (5 total) -->
+  <button class="hidden-elf elf-1" data-elf="1" type="button" title="A sneaky elf!" aria-label="Hidden Elf 1">🧝</button>
+  <button class="hidden-elf elf-2" data-elf="2" type="button" title="A sneaky elf!" aria-label="Hidden Elf 2">🧝‍♀️</button>
+  <button class="hidden-elf elf-3" data-elf="3" type="button" title="A sneaky elf!" aria-label="Hidden Elf 3">🧝‍♂️</button>
+  <button class="hidden-elf elf-4" data-elf="4" type="button" title="A sneaky elf!" aria-label="Hidden Elf 4">🧝</button>
+  <button class="hidden-elf elf-5" data-elf="5" type="button" title="A sneaky elf!" aria-label="Hidden Elf 5">🧝‍♀️</button>
+
+  <!-- Main Christmas Experience -->
+  <main class="main-scene" id="main-scene">
+    <header class="hero-header">
+      <p class="hero-company" id="hero-company">Our Office Family</p>
+      <h1 class="hero-title" id="hero-title">Merry Christmas &amp; Happy New Year!</h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        Tap any hanging bauble to read a holiday wish and fun fact.
+      </p>
+    </header>
+
+    <!-- Action Bar: Search, Secret Santa, Elves Counter -->
+    <section class="toolbar-row" aria-label="Tree Tools and Holiday Extras">
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="tree-search"
+          class="tree-search"
+          placeholder="Search name, role, or team..."
+          aria-label="Search team members on the tree"
+        />
+      </div>
+      <button class="extra-btn btn-secret-santa" id="btn-secret-santa" type="button">
+        <span>🎅</span>
+        <span>Secret Santa Message</span>
+      </button>
+      <div class="elves-pill" id="elves-pill" title="Find all 5 hidden elves around the page!">
+        <span>🧝</span>
+        <span>Elves Found: <strong id="elves-count">0</strong>/5</span>
+      </div>
+    </section>
+
+    <!-- The Growing Christmas Tree Showcase -->
+    <section class="tree-showcase" aria-label="Office Christmas Tree">
+      <div class="tree-wrapper" id="tree-wrapper">
+        <!-- Glowing Tree Topper Star (switches on when CEO appears) -->
+        <div class="tree-star" id="tree-star" aria-hidden="true">
+          <div class="star-rays"></div>
+          <svg viewBox="0 0 100 100" width="78" height="78">
+            <polygon
+              points="50,5 63,36 96,38 70,59 79,92 50,73 21,92 30,59 4,38 37,36"
+              fill="#fde047"
+              stroke="#fffbeb"
+              stroke-width="2"
+            />
+          </svg>
+        </div>
+
+        <!-- Layered Pine Tree SVG Background -->
+        <div class="tree-backdrop" aria-hidden="true">
+          <svg class="tree-svg" viewBox="0 0 800 920" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pineTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f7a3e" />
+                <stop offset="100%" stop-color="#14532d" />
+              </linearGradient>
+              <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#166534" />
+                <stop offset="100%" stop-color="#0d4222" />
+              </linearGradient>
+              <linearGradient id="pineLow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14532d" />
+                <stop offset="100%" stop-color="#052e16" />
+              </linearGradient>
+            </defs>
+            <polygon points="400,260 35,840 765,840" fill="url(#pineLow)" />
+            <polygon points="400,170 95,640 705,640" fill="url(#pineMid)" />
+            <polygon points="400,85 170,440 630,440" fill="url(#pineMid)" />
+            <polygon points="400,10 245,260 555,260" fill="url(#pineTop)" />
+            <path d="M295 190 Q400 235 505 190" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="5" stroke-linecap="round" />
+            <path d="M215 375 Q400 435 585 375" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="5" stroke-linecap="round" />
+            <path d="M140 570 Q400 645 660 570" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="5" stroke-linecap="round" />
+            <path d="M75 775 Q400 855 725 775" fill="none" stroke="rgba(253,224,71,0.45)" stroke-width="5" stroke-linecap="round" />
+            <rect x="358" y="840" width="84" height="72" rx="8" fill="#5c2d0c" />
+          </svg>
+          <div class="tree-snow-base"></div>
+        </div>
+
+        <!-- Hierarchical Baubles (CEO -> TLs -> Management -> Team) -->
+        <div class="tree-tiers" id="tree-tiers"></div>
+        <p class="search-empty" id="search-empty" hidden>No matching baubles found. Try another name or role!</p>
+
+        <!-- Gifts Under the Tree -->
+        <div class="gifts-row" aria-hidden="true">
+          <div class="gift gift-red"><span>🎀</span></div>
+          <div class="gift gift-gold"><span>🎀</span></div>
+          <div class="gift gift-green"><span>🎀</span></div>
+          <div class="gift gift-blue"><span>🎀</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wish Wall Section -->
+    <section class="wish-wall-section glass-panel" id="wish-wall" aria-label="Office Wish Wall">
+      <div class="section-head">
+        <h2>✨ Office Wish Wall</h2>
+        <span class="db-mode-badge" id="db-mode-badge">Local Mode</span>
+      </div>
+      <p class="section-sub">Leave a holiday greeting for your teammates!</p>
+      <form class="wish-form" id="wish-form">
+        <input type="text" id="wish-author" placeholder="Your name" maxlength="40" required />
+        <input type="text" id="wish-text" placeholder="Write a warm Christmas wish..." maxlength="160" required />
+        <button type="submit" class="btn-post-wish">Post Wish 🎄</button>
+      </form>
+      <div class="wish-wall-grid" id="wish-wall-grid"></div>
+    </section>
+
+    <!-- Finale: Team Photo, New Year 2027 Countdown & Fireworks -->
+    <section class="finale-section glass-panel" id="finale-section" aria-label="2027 New Year Finale">
+      <h2>🎆 Cheers to 2027!</h2>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="count-box"><span id="cd-days">00</span><small>Days</small></div>
+        <div class="count-box"><span id="cd-hours">00</span><small>Hours</small></div>
+        <div class="count-box"><span id="cd-mins">00</span><small>Minutes</small></div>
+        <div class="count-box"><span id="cd-secs">00</span><small>Seconds</small></div>
+      </div>
+      <p class="countdown-label">Countdown to Happy New Year 2027</p>
+
+      <div class="team-photo-card" id="team-photo-card">
+        <div class="team-photo-frame" id="team-photo-frame"></div>
+        <p class="team-photo-caption" id="team-photo-caption"></p>
+      </div>
+
+      <button class="extra-btn btn-fireworks" id="btn-fireworks" type="button">
+        <span>🎇</span>
+        <span>Launch 2027 Fireworks!</span>
+      </button>
+    </section>
+
+    <footer class="scene-footer">
+      <p>Personalize any link with <code>?name=Priya</code> • Built with ❄️ &amp; holiday cheer</p>
+    </footer>
+  </main>
+
+  <!-- Floating Controls -->
+  <div class="controls-bar" id="controls-bar">
+    <button class="control-btn" id="btn-sound" type="button" title="Toggle Sound">
+      <span id="sound-icon">🔊</span>
+      <span id="sound-label">Sound On</span>
+    </button>
+    <button class="control-btn" id="btn-replay" type="button" title="Replay Opening Sequence">
+      <span>🛷</span>
+      <span>Replay</span>
+    </button>
+  </div>
+
+  <!-- Bauble Spotlight Modal -->
+  <div class="wish-modal" id="wish-modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" hidden>
+    <div class="wish-modal-backdrop" id="modal-backdrop"></div>
+    <div class="wish-modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">✕</button>
+      <div class="modal-avatar-wrap" id="modal-avatar-wrap"></div>
+      <span class="modal-tier-badge" id="modal-tier"></span>
+      <h2 class="modal-name" id="modal-name"></h2>
+      <p class="modal-role" id="modal-role"></p>
+      <blockquote class="modal-wish" id="modal-wish"></blockquote>
+      <p class="modal-funfact" id="modal-funfact"></p>
+    </div>
+  </div>
+
+  <!-- Secret Santa / Elf Celebration Toast -->
+  <div class="festive-toast" id="festive-toast" hidden>
+    <span class="toast-icon" id="toast-icon">🎅</span>
+    <p class="toast-text" id="toast-text"></p>
+    <button class="toast-close" id="toast-close" type="button" aria-label="Dismiss">✕</button>
+  </div>
+
+  <script src="team-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
