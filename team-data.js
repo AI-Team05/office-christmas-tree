@@ -292,11 +292,12 @@ window.CHRISTMAS_CONFIG = {
               name: "Sarika",
               role: "Web Developer",
               image: "",
-              wish: "Wishing everyone pixel-perfect holidays and a great 2027!",
+              wish: "Wishing you pixel-perfect holidays and an amazing 2027—keep bringing that wonderful spark to the team!",
               funFact: "Notices even a 1px alignment detail.",
-          profileFunFact: "Loves smooth micro-animations and color palettes that feel just right.",
-              workInfo: "Crafts clean layouts, smooth animations, and reliable web features.",
-              personality: ["Detail-Focused", "Creative", "Craftsperson"]
+              profileFunFact: "Brings a playful, childlike charm to the office that makes every workday lively, warm, and enjoyable.",
+              workInfo: "One of the most hardworking and dedicated coworkers—gives 100% to every task, learns quickly, and bravely takes on new development challenges.",
+              personality: ["Hardworking", "Brave", "Quick Learner", "Cheerful"],
+              personalityNote: "Her playful, cheerful, and fun-loving nature adds a lovely spark to the workplace. Combining genuine dedication to her work with innocent charm and positive energy, Sarika is a joy to work alongside."
             }
           ]
         }
