@@ -107,7 +107,7 @@ window.CHRISTMAS_CONFIG = {
           slug: "kissna-gupta",
           name: "Kissna Gupta",
           role: "Performance Marketing Team Lead",
-          image: "",
+          image: "images/kissna.jpg",
           wish: "High ROAS, zero stress, and a very Merry Christmas!",
           funFact: "Loves optimizing campaigns almost as much as holiday desserts.",
           workInfo: "Leads paid acquisition, funnel analytics, and ROI-driven ad campaigns.",
