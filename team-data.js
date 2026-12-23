@@ -62,7 +62,7 @@ window.CHRISTMAS_CONFIG = {
           slug: "ishaan-narang",
           name: "Ishaan Narang",
           role: "CEO",
-          image: "",
+          image: "images/ishaan.jpg",
           wish: "Wishing everyone and their families a joyful Christmas and an extraordinary 2027!",
           funFact: "Celebrates every milestone win with the whole crew.",
           profileFunFact: "Can turn any quiet Friday afternoon into an impromptu office celebration.",
