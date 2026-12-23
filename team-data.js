@@ -281,11 +281,12 @@ window.CHRISTMAS_CONFIG = {
               name: "Piyush Mittal",
               role: "Web Developer",
               image: "",
-              wish: "Zero bugs, fast builds, and a very Merry Christmas!",
+              wish: "Zero bugs, fast builds, and a very Merry Christmas—keep bringing that warm smile and cheerful energy to 2027! ✨",
               funFact: "Turns coffee into clean code faster than Santa's sleigh.",
-          profileFunFact: "Debugs tricky CSS layouts while humming holiday tunes.",
-              workInfo: "Builds responsive web experiences, interactive UI, and clean front-end architecture.",
-              personality: ["Problem-Solver", "Builder", "Tech-Savvy"]
+              profileFunFact: "Whenever he smiles, his eyes crinkle up so cute that it instantly brightens the whole room!",
+              workInfo: "Hardworking, intelligent, and dedicated—always gives his best to his work and is always ready to help teammates out.",
+              personality: ["Hardworking", "Intelligent", "Helpful", "Charming"],
+              personalityNote: "Tall, charming, and kind-hearted, Piyush communicates with everyone with a warm smile and makes people feel comfortable around him. His supportive nature and positive presence make the workplace brighter every day."
             },
             {
               slug: "sarika",
