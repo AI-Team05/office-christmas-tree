@@ -77,7 +77,7 @@ window.CHRISTMAS_CONFIG = {
           slug: "chanda-prajapati",
           name: "Chanda Prajapati",
           role: "Sales Team Lead",
-          image: "",
+          image: "images/chanda.jpg",
           wish: "Cheers to all our closed deals and big wins—have a magical Christmas!",
           funFact: "Can turn any tough call into a win with a smile.",
           workInfo: "Leads the sales squad, coaches client pitches, and keeps revenue targets on track.",
