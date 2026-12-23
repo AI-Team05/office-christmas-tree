@@ -262,11 +262,12 @@ window.CHRISTMAS_CONFIG = {
               name: "Ankit Kushwaha",
               role: "Performance Marketing",
               image: "images/ankit.jpg",
-              wish: "Merry Christmas! Wishing you a bright and successful 2027!",
+              wish: "Wishing you a fantastic future ahead! Keep learning, keep growing, scale all your clients successfully, and reach greater heights in your career!",
               funFact: "Always tracking the numbers with laser focus.",
-          profileFunFact: "Gets genuinely excited when a campaign's CTR jumps overnight.",
-              workInfo: "Executes paid ad campaigns, A/B tests creatives, and scales conversions.",
-              personality: ["Data-Driven", "Curious", "Focused"]
+              profileFunFact: "Gets genuinely excited when a campaign's CTR jumps overnight—even if he occasionally forgets where he put his notes!",
+              workInfo: "Doing a great job in PPC with consistent growth—gradually taking on more responsibilities, handling things independently, and learning to manage the team like a senior.",
+              personality: ["Positive Attitude", "Eager to Learn", "Good Heart", "Growing Leader"],
+              personalityNote: "Ankit is genuinely a wonderful person with a very positive attitude and a good heart. He is always eager to learn and puts sincere effort into understanding new things. Although he sometimes forgets a few things, his willingness to learn, improve, and give his best is truly appreciable."
             }
           ]
         },
