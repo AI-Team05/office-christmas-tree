@@ -87,7 +87,7 @@ window.CHRISTMAS_CONFIG = {
           slug: "hitesh-sharma",
           name: "Hitesh Sharma",
           role: "Sales Team Lead",
-          image: "",
+          image: "images/hitesh.jpg",
           wish: "May your holidays be filled with warmth, laughter, and new records in 2027!",
           funFact: "Always keeps the sales floor motivated and upbeat.",
           workInfo: "Oversees client acquisition, deal pipelines, and team performance coaching.",
