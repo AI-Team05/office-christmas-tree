@@ -118,7 +118,7 @@ window.CHRISTMAS_CONFIG = {
         {
           name: "Anjali",
           role: "HR",
-          image: "",
+          image: "images/anjali.jpg",
           wish: "Wishing everyone peaceful holidays and a bright start to 2027!",
           funFact: "Always there with a helping hand and a warm greeting."
         },
