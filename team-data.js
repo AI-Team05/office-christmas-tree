@@ -63,11 +63,12 @@ window.CHRISTMAS_CONFIG = {
           name: "Ishaan Narang",
           role: "CEO",
           image: "images/ishaan.jpg",
-          wish: "Wishing everyone and their families a joyful Christmas and an extraordinary 2027!",
+          wish: "Wishing you continued success, bigger achievements, and new milestones ahead! Keep leading, keep growing, and keep being the amazing person you are!",
           funFact: "Celebrates every milestone win with the whole crew.",
-          profileFunFact: "Can turn any quiet Friday afternoon into an impromptu office celebration.",
-          workInfo: "Drives growth, partnerships, and execution across sales, marketing, and tech.",
-          personality: ["Strategic", "High-Energy", "Team Builder"]
+          profileFunFact: "No matter how busy his schedule is, he always makes time for one-to-one guidance and brings a funny, friendly vibe to the office.",
+          workInfo: "Leads by example as an extremely solution-oriented CEO—handling big decisions and challenges while encouraging everyone to take ownership, think independently, and grow alongside the organisation.",
+          personality: ["Solution-Oriented", "Grounded", "Approachable", "Growth Mindset"],
+          personalityNote: "Incredibly humble, funny, and down-to-earth—Ishaan makes everyone feel comfortable, valued, and heard rather than maintaining distance like a typical boss. His willingness to share knowledge and guide people through difficulties makes a huge difference every day."
         }
       ]
     },
