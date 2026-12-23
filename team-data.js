@@ -245,7 +245,7 @@ window.CHRISTMAS_CONFIG = {
               slug: "ankit-kushwaha",
               name: "Ankit Kushwaha",
               role: "Performance Marketing",
-              image: "",
+              image: "images/ankit.jpg",
               wish: "Merry Christmas! Wishing you a bright and successful 2027!",
               funFact: "Always tracking the numbers with laser focus.",
               workInfo: "Executes paid ad campaigns, A/B tests creatives, and scales conversions.",
