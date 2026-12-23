@@ -1255,6 +1255,7 @@ body {
   .elf-5 { left: 6px; top: 8%; }
   .glass-panel { padding: 20px 14px; margin-top: 26px; }
   .wish-form { flex-direction: column; }
+  #wish-author, #wish-text { flex: 0 0 auto; width: 100%; }
   .count-box { min-width: 68px; padding: 10px 8px; }
   .count-box span { font-size: 1.4rem; }
   .snowman-wrap { transform: scale(0.7); transform-origin: bottom left; left: 6px; }
