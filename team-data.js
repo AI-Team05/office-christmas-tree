@@ -172,7 +172,7 @@ window.CHRISTMAS_CONFIG = {
               slug: "vanshika",
               name: "Vanshika",
               role: "Sales",
-              image: "",
+              image: "images/vanshika.jpg",
               wish: "Happy Holidays to the best office team!",
               funFact: "Brings great energy to every client conversation.",
           profileFunFact: "Celebrates every client sign-up with a happy desk dance.",
