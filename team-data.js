@@ -111,7 +111,7 @@ window.CHRISTMAS_CONFIG = {
         {
           name: "Diksha Mahour",
           role: "HR",
-          image: "",
+          image: "images/diksha.jpg",
           wish: "Sending warmth, happiness, and holiday cheer to our amazing office family!",
           funFact: "Makes every office celebration unforgettable."
         },
