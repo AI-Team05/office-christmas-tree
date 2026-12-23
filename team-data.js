@@ -19,7 +19,10 @@ window.CHRISTMAS_CONFIG = {
     caption: "Our Amazing Office Crew — Ready for an Incredible 2027!"
   },
 
-  // Wish Wall Database Configuration
+  // Admin Dashboard Passcode (used on admin.html)
+  adminPasscode: "christmas2027",
+
+  // Wish Wall & Analytics Database Configuration
   // Currently "local" (browser localStorage). To share wishes across all teammates' devices:
   // Set provider to "supabase" (or "firebase") and paste your free project URL & key below.
   wishWall: {

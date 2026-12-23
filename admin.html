@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Analytics — Office Christmas Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .admin-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 40px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .admin-topbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .admin-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 34px 28px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(15, 29, 56, 0.92), rgba(6, 13, 28, 0.96));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+    .admin-card h1 {
+      margin: 0 0 8px;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: 2.3rem;
+    }
+    .admin-card p {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .login-form input {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(4, 9, 20, 0.75);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+    .login-error {
+      margin: 4px 0 0;
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .dashboard {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .dashboard[hidden],
+    .admin-card[hidden] {
+      display: none;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .kpi-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(15, 29, 56, 0.85);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .kpi-box small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .kpi-box strong {
+      font-size: 1.65rem;
+      color: #fff;
+    }
+    .table-panel {
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(15, 29, 56, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+    }
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .views-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .views-table th,
+    .views-table td {
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+    .views-table th {
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .person-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #b91c1c, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .mini-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .view-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .profile-link {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="moon"></div>
+  </div>
+
+  <main class="admin-wrap">
+    <div class="admin-topbar">
+      <a class="extra-btn" href="index.html?skip=1" style="text-decoration:none;">← Back to Christmas Tree</a>
+      <button class="extra-btn" id="btn-logout" type="button" hidden>🔒 Lock Admin</button>
+    </div>
+
+    <!-- Admin Login Card -->
+    <section class="admin-card" id="login-card">
+      <h1>🔐 Admin Login</h1>
+      <p>Enter the admin passcode to view how many times each public profile has been checked.</p>
+      <form class="login-form" id="login-form">
+        <input type="password" id="admin-passcode" placeholder="Enter admin passcode" required />
+        <button type="submit" class="btn-enter" style="justify-content:center;">Unlock Dashboard</button>
+        <p class="login-error" id="login-error" hidden>Incorrect passcode. Please try again.</p>
+      </form>
+    </section>
+
+    <!-- Admin Analytics Dashboard -->
+    <section class="dashboard" id="admin-dashboard" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <small>Total Profile Views</small>
+          <strong id="kpi-total-views">0</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Most Viewed Profile</small>
+          <strong id="kpi-top-person">—</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Team Profiles</small>
+          <strong id="kpi-total-members">0</strong>
+        </div>
+        <div class="kpi-box">
+          <small>Tracking Mode</small>
+          <strong id="kpi-mode">Local</strong>
+        </div>
+      </div>
+
+      <div class="table-panel">
+        <div class="table-controls">
+          <input type="search" id="admin-search" class="tree-search" placeholder="Filter by name, role, or team..." style="max-width:300px;" />
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="extra-btn" id="btn-refresh" type="button">🔄 Refresh</button>
+            <button class="extra-btn" id="btn-reset" type="button">🗑️ Reset Local Views</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="views-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team Member</th>
+                <th>Role</th>
+                <th>Team</th>
+                <th>Profile Checks</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="views-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="team-data.js"></script>
+  <script>
+    (() => {
+      const cfg = window.CHRISTMAS_CONFIG || {};
+      const PASSCODE = cfg.adminPasscode || "christmas2027";
+      const SESSION_KEY = "office_admin_unlocked";
+      const VIEWS_KEY = "office_profile_views_v1";
+
+      const loginCard = document.getElementById("login-card");
+      const dashboard = document.getElementById("admin-dashboard");
+      const loginForm = document.getElementById("login-form");
+      const passcodeInput = document.getElementById("admin-passcode");
+      const loginError = document.getElementById("login-error");
+      const btnLogout = document.getElementById("btn-logout");
+      const adminSearch = document.getElementById("admin-search");
+      const tbody = document.getElementById("views-tbody");
+
+      function getAllMembers() {
+        const list = [];
+        Object.values(cfg.tiers || {}).forEach((tier) => {
+          (tier.members || []).forEach((m) => list.push({ ...m, team: tier.label }));
+          (tier.subgroups || []).forEach((sub) => {
+            (sub.members || []).forEach((m) => list.push({ ...m, team: sub.label }));
+          });
+        });
+        return list;
+      }
+
+      async function fetchViewsMap() {
+        const ww = cfg.wishWall || {};
+        if (ww.provider === "firebase" && ww.firebaseDbUrl) {
+          try {
+            const res = await fetch(`${ww.firebaseDbUrl.replace(/\/$/, "")}/profile_views.json`);
+            if (res.ok) return (await res.json()) || {};
+          } catch (_) {}
+        } else if (ww.provider === "supabase" && ww.supabaseUrl && ww.supabaseAnonKey) {
+          try {
+            const res = await fetch(`${ww.supabaseUrl}/rest/v1/profile_views?select=slug`, {
+              headers: { apikey: ww.supabaseAnonKey, Authorization: `Bearer ${ww.supabaseAnonKey}` }
+            });
+            if (res.ok) {
+              const rows = await res.json();
+              const counts = {};
+              rows.forEach((r) => { counts[r.slug] = (counts[r.slug] || 0) + 1; });
+              return counts;
+            }
+          } catch (_) {}
+        }
+        try {
+          return JSON.parse(localStorage.getItem(VIEWS_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      async function renderDashboard() {
+        const members = getAllMembers();
+        const viewsMap = await fetchViewsMap();
+        const ww = cfg.wishWall || {};
+
+        const enriched = members
+          .map((m) => {
+            const slug = (m.slug || m.name).toLowerCase();
+            return { ...m, slug, views: Number(viewsMap[slug] || 0) };
+          })
+          .sort((a, b) => b.views - a.views);
+
+        const totalViews = enriched.reduce((sum, m) => sum + m.views, 0);
+        const top = enriched[0];
+
+        document.getElementById("kpi-total-views").textContent = String(totalViews);
+        document.getElementById("kpi-top-person").textContent = top && top.views > 0 ? `${top.name} (${top.views})` : "None yet";
+        document.getElementById("kpi-total-members").textContent = String(members.length);
+        document.getElementById("kpi-mode").textContent =
+          ww.provider === "supabase" ? "Supabase Live" : ww.provider === "firebase" ? "Firebase Live" : "Local Browser";
+
+        const query = adminSearch.value.trim().toLowerCase();
+        const filtered = enriched.filter((m) =>
+          !query || `${m.name} ${m.role} ${m.team}`.toLowerCase().includes(query)
+        );
+
+        tbody.innerHTML = "";
+        filtered.forEach((m, idx) => {
+          const tr = document.createElement("tr");
+          const initials = m.name.split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+          tr.innerHTML = `
+            <td>${idx + 1}</td>
+            <td>
+              <div class="person-cell">
+                <div class="mini-avatar">${m.image ? `<img src="${m.image}" alt="${m.name}">` : initials}</div>
+                <strong>${m.name}</strong>
+              </div>
+            </td>
+            <td>${m.role}</td>
+            <td>${m.team}</td>
+            <td><span class="view-pill">${m.views}</span></td>
+            <td><a class="profile-link" href="person.html?member=${encodeURIComponent(m.slug)}">View →</a></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function setUnlocked(unlocked) {
+        loginCard.hidden = unlocked;
+        dashboard.hidden = !unlocked;
+        btnLogout.hidden = !unlocked;
+        if (unlocked) renderDashboard();
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (passcodeInput.value === PASSCODE) {
+          loginError.hidden = true;
+          sessionStorage.setItem(SESSION_KEY, "1");
+          setUnlocked(true);
+        } else {
+          loginError.hidden = false;
+        }
+      });
+
+      btnLogout.addEventListener("click", () => {
+        sessionStorage.removeItem(SESSION_KEY);
+        passcodeInput.value = "";
+        setUnlocked(false);
+      });
+
+      adminSearch.addEventListener("input", renderDashboard);
+      document.getElementById("btn-refresh").addEventListener("click", renderDashboard);
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        localStorage.removeItem(VIEWS_KEY);
+        renderDashboard();
+      });
+
+      if (sessionStorage.getItem(SESSION_KEY) === "1") {
+        setUnlocked(true);
+      }
+
+      // Snowfall
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 1,
+        sy: Math.random() * 1 + 0.4
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.6)";
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.sy;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

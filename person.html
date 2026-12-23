@@ -211,6 +211,40 @@
         foundTier = firstTier || { label: "Team", ribbonColor: "#fbbf24" };
       }
 
+      // Track Profile View (localStorage + optional Firebase/Supabase)
+      const slugKey = (found.slug || found.name).toLowerCase();
+      const VIEWS_KEY = "office_profile_views_v1";
+      try {
+        const views = JSON.parse(localStorage.getItem(VIEWS_KEY) || "{}");
+        views[slugKey] = (views[slugKey] || 0) + 1;
+        localStorage.setItem(VIEWS_KEY, JSON.stringify(views));
+      } catch (_) {}
+
+      const ww = cfg.wishWall || {};
+      if (ww.provider === "firebase" && ww.firebaseDbUrl) {
+        const base = ww.firebaseDbUrl.replace(/\/$/, "");
+        fetch(`${base}/profile_views/${encodeURIComponent(slugKey)}.json`)
+          .then((r) => (r.ok ? r.json() : 0))
+          .then((curr) =>
+            fetch(`${base}/profile_views/${encodeURIComponent(slugKey)}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify((Number(curr) || 0) + 1)
+            })
+          )
+          .catch(() => {});
+      } else if (ww.provider === "supabase" && ww.supabaseUrl && ww.supabaseAnonKey) {
+        fetch(`${ww.supabaseUrl}/rest/v1/profile_views`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: ww.supabaseAnonKey,
+            Authorization: `Bearer ${ww.supabaseAnonKey}`
+          },
+          body: JSON.stringify({ slug: slugKey })
+        }).catch(() => {});
+      }
+
       document.title = `${found.name} — Office Christmas Tree`;
       const card = document.getElementById("profile-card");
       card.style.setProperty("--ribbon-color", foundTier.ribbonColor || "#fbbf24");
