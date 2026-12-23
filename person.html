@@ -88,7 +88,14 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
+    }
+    .profile-personality-note {
+      margin: 0 auto 22px;
+      max-width: 580px;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
     .trait-pill {
       padding: 6px 14px;
@@ -155,6 +162,7 @@
       <h1 class="profile-name" id="profile-name">Loading...</h1>
       <p class="profile-role" id="profile-role"></p>
       <div class="traits-row" id="profile-traits"></div>
+      <p class="profile-personality-note" id="profile-personality-note" hidden></p>
 
       <div class="profile-grid">
         <div class="info-box">
@@ -224,6 +232,12 @@
       document.getElementById("profile-work").textContent = found.workInfo || "Making magic happen every day!";
       document.getElementById("profile-funfact").textContent = found.profileFunFact || found.funFact || "Spreading holiday cheer!";
       document.getElementById("profile-wish").textContent = `“${found.wish || "Merry Christmas!"}”`;
+
+      const pNoteEl = document.getElementById("profile-personality-note");
+      if (found.personalityNote) {
+        pNoteEl.textContent = found.personalityNote;
+        pNoteEl.hidden = false;
+      }
 
       const traitsEl = document.getElementById("profile-traits");
       (found.personality || ["Festive", "Team Player"]).forEach((t) => {
