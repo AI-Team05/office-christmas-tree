@@ -173,7 +173,7 @@ window.CHRISTMAS_CONFIG = {
               slug: "nickey-sharma",
               name: "Nickey Sharma",
               role: "Sales",
-              image: "",
+              image: "images/nickey.jpg",
               wish: "May your holidays sparkle with joy and celebration!",
               funFact: "Always ready to jump in and support the team.",
               workInfo: "Drives client outreach, follow-ups, and smooth onboarding handoffs.",
