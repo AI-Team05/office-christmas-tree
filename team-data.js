@@ -54,6 +54,7 @@ window.CHRISTMAS_CONFIG = {
           image: "",
           wish: "Thank you for an incredible year of dedication, creativity, and teamwork. Merry Christmas!",
           funFact: "Always brings inspiring energy and big ideas to every team huddle.",
+          profileFunFact: "Keeps a notebook full of 2027 moonshot ideas and loves spontaneous chai breaks.",
           workInfo: "Leads company vision, strategy, and culture—guiding every department toward bold milestones.",
           personality: ["Visionary", "Encouraging", "Creative Thinker"]
         },
@@ -64,6 +65,7 @@ window.CHRISTMAS_CONFIG = {
           image: "",
           wish: "Wishing everyone and their families a joyful Christmas and an extraordinary 2027!",
           funFact: "Celebrates every milestone win with the whole crew.",
+          profileFunFact: "Can turn any quiet Friday afternoon into an impromptu office celebration.",
           workInfo: "Drives growth, partnerships, and execution across sales, marketing, and tech.",
           personality: ["Strategic", "High-Energy", "Team Builder"]
         }
@@ -80,6 +82,7 @@ window.CHRISTMAS_CONFIG = {
           image: "images/chanda.jpg",
           wish: "Cheers to all our closed deals and big wins—have a magical Christmas!",
           funFact: "Can turn any tough call into a win with a smile.",
+          profileFunFact: "Has an undefeated streak in closing deals before the holiday bell rings.",
           workInfo: "Leads the sales squad, coaches client pitches, and keeps revenue targets on track.",
           personality: ["Persuasive", "Resilient", "Mentor"]
         },
@@ -90,6 +93,7 @@ window.CHRISTMAS_CONFIG = {
           image: "images/hitesh.jpg",
           wish: "May your holidays be filled with warmth, laughter, and new records in 2027!",
           funFact: "Always keeps the sales floor motivated and upbeat.",
+          profileFunFact: "Never starts a morning pitch without his signature upbeat playlist.",
           workInfo: "Oversees client acquisition, deal pipelines, and team performance coaching.",
           personality: ["Driven", "Optimistic", "Leader"]
         },
@@ -100,6 +104,7 @@ window.CHRISTMAS_CONFIG = {
           image: "",
           wish: "Wishing you viral joy, festive reels, and cozy winter evenings!",
           funFact: "Spots trending audio before it even hits the feed.",
+          profileFunFact: "Always has three backup reel transitions ready in her camera roll.",
           workInfo: "Directs social media strategy, content calendars, and brand storytelling across channels.",
           personality: ["Trendsetter", "Storyteller", "Expressive"]
         },
@@ -110,6 +115,7 @@ window.CHRISTMAS_CONFIG = {
           image: "images/kissna.jpg",
           wish: "High ROAS, zero stress, and a very Merry Christmas!",
           funFact: "Loves optimizing campaigns almost as much as holiday desserts.",
+          profileFunFact: "Checks ad dashboards with the same excitement most people check holiday sales.",
           workInfo: "Leads paid acquisition, funnel analytics, and ROI-driven ad campaigns.",
           personality: ["Analytical", "Sharp", "Results-Focused"]
         }
@@ -126,6 +132,7 @@ window.CHRISTMAS_CONFIG = {
           image: "images/diksha.jpg",
           wish: "Sending warmth, happiness, and holiday cheer to our amazing office family!",
           funFact: "Makes every office celebration unforgettable.",
+          profileFunFact: "Secretly plans the office party games weeks in advance.",
           workInfo: "Champions hiring, employee engagement, and keeping our workplace warm and supportive.",
           personality: ["Warm", "People-First", "Organized"]
         },
@@ -136,6 +143,7 @@ window.CHRISTMAS_CONFIG = {
           image: "images/anjali.jpg",
           wish: "Wishing everyone peaceful holidays and a bright start to 2027!",
           funFact: "Always there with a helping hand and a warm greeting.",
+          profileFunFact: "Brings the best festive vibes and keeps everyone smiling during busy weeks.",
           workInfo: "Manages talent operations, onboarding, and everyday team wellbeing.",
           personality: ["Kind", "Approachable", "Dependable"]
         },
@@ -146,6 +154,7 @@ window.CHRISTMAS_CONFIG = {
           image: "",
           wish: "May your calendar be clear and your holidays full of joy!",
           funFact: "Keeps every schedule running like clockwork.",
+          profileFunFact: "Can coordinate three back-to-back meetings without spilling a drop of coffee.",
           workInfo: "Coordinates executive workflows, project timelines, and cross-team communication.",
           personality: ["Detail-Oriented", "Calm", "Multitasker"]
         }
@@ -166,6 +175,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Happy Holidays to the best office team!",
               funFact: "Brings great energy to every client conversation.",
+          profileFunFact: "Celebrates every client sign-up with a happy desk dance.",
               workInfo: "Connects with prospects, understands client needs, and builds lasting relationships.",
               personality: ["Energetic", "Friendly", "Goal-Getter"]
             },
@@ -176,6 +186,7 @@ window.CHRISTMAS_CONFIG = {
               image: "images/nickey.jpg",
               wish: "May your holidays sparkle with joy and celebration!",
               funFact: "Always ready to jump in and support the team.",
+          profileFunFact: "Has a knack for remembering every client's favorite detail.",
               workInfo: "Drives client outreach, follow-ups, and smooth onboarding handoffs.",
               personality: ["Collaborative", "Proactive", "Cheerful"]
             },
@@ -186,6 +197,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Wishing you warmth, smiles, and a wonderful New Year!",
               funFact: "Keeps the team spirit high all year round.",
+          profileFunFact: "Always the first to cheer when a teammate hits their target.",
               workInfo: "Manages client consultations and helps businesses find the right solutions.",
               personality: ["Empathetic", "Upbeat", "Dedicated"]
             }
@@ -202,6 +214,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "May your feed be full of festive cheer and happy moments!",
               funFact: "Always has the sharpest creative captions ready.",
+          profileFunFact: "Can brainstorm ten catchy hooks in under two minutes.",
               workInfo: "Creates engaging social posts, reels, and community engagement campaigns.",
               personality: ["Witty", "Creative", "Expressive"]
             },
@@ -212,6 +225,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Sending warm holiday wishes and creative vibes for 2027!",
               funFact: "Brings fresh ideas to every brainstorm.",
+          profileFunFact: "Turns everyday office moments into aesthetic moodboards.",
               workInfo: "Designs social concepts, visual storytelling, and audience-first content.",
               personality: ["Imaginative", "Artistic", "Warm"]
             },
@@ -222,6 +236,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Merry Christmas! Hope your holidays are cozy and bright!",
               funFact: "Loves crafting engaging stories for the brand.",
+          profileFunFact: "Always knows which meme format fits the moment best.",
               workInfo: "Produces daily social content, trends research, and interactive stories.",
               personality: ["Playful", "Observant", "Enthusiastic"]
             },
@@ -232,6 +247,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Wishing you joy, laughter, and an amazing 2027!",
               funFact: "Always brings positive vibes to the social squad.",
+          profileFunFact: "Keeps a stash of festive stickers and emojis for every team chat.",
               workInfo: "Supports campaign execution, content scheduling, and community growth.",
               personality: ["Positive", "Team-Player", "Sparkly"]
             }
@@ -248,6 +264,7 @@ window.CHRISTMAS_CONFIG = {
               image: "images/ankit.jpg",
               wish: "Merry Christmas! Wishing you a bright and successful 2027!",
               funFact: "Always tracking the numbers with laser focus.",
+          profileFunFact: "Gets genuinely excited when a campaign's CTR jumps overnight.",
               workInfo: "Executes paid ad campaigns, A/B tests creatives, and scales conversions.",
               personality: ["Data-Driven", "Curious", "Focused"]
             }
@@ -264,6 +281,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Zero bugs, fast builds, and a very Merry Christmas!",
               funFact: "Turns coffee into clean code faster than Santa's sleigh.",
+          profileFunFact: "Debugs tricky CSS layouts while humming holiday tunes.",
               workInfo: "Builds responsive web experiences, interactive UI, and clean front-end architecture.",
               personality: ["Problem-Solver", "Builder", "Tech-Savvy"]
             },
@@ -274,6 +292,7 @@ window.CHRISTMAS_CONFIG = {
               image: "",
               wish: "Wishing everyone pixel-perfect holidays and a great 2027!",
               funFact: "Notices even a 1px alignment detail.",
+          profileFunFact: "Loves smooth micro-animations and color palettes that feel just right.",
               workInfo: "Crafts clean layouts, smooth animations, and reliable web features.",
               personality: ["Detail-Focused", "Creative", "Craftsperson"]
             }

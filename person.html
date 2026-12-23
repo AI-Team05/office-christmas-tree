@@ -222,7 +222,7 @@
       document.getElementById("profile-name").textContent = found.name;
       document.getElementById("profile-role").textContent = found.role;
       document.getElementById("profile-work").textContent = found.workInfo || "Making magic happen every day!";
-      document.getElementById("profile-funfact").textContent = found.funFact || "Spreading holiday cheer!";
+      document.getElementById("profile-funfact").textContent = found.profileFunFact || found.funFact || "Spreading holiday cheer!";
       document.getElementById("profile-wish").textContent = `“${found.wish || "Merry Christmas!"}”`;
 
       const traitsEl = document.getElementById("profile-traits");
