@@ -114,11 +114,12 @@ window.CHRISTMAS_CONFIG = {
           name: "Kissna Gupta",
           role: "Performance Marketing Team Lead",
           image: "images/kissna.jpg",
-          wish: "High ROAS, zero stress, and a very Merry Christmas!",
+          wish: "Thank you for being such a wonderful mentor, friend, and guide! Wishing you lots of happiness, success, and everything you deserve. Merry Christmas and a Very Happy New Year! ❤️",
           funFact: "Loves optimizing campaigns almost as much as holiday desserts.",
-          profileFunFact: "Checks ad dashboards with the same excitement most people check holiday sales.",
-          workInfo: "Leads paid acquisition, funnel analytics, and ROI-driven ad campaigns.",
-          personality: ["Analytical", "Sharp", "Results-Focused"]
+          profileFunFact: "Sometimes his senior side comes out 😂—but it never lasts long before he's right back to treating you like a best friend!",
+          workInfo: "Leads Performance Marketing with admirable dedication, patiently teaching, guiding, and making everything easier without ever creating a senior-junior gap.",
+          personality: ["Kindest TL", "Mentor & Friend", "Dedicated", "Amazing Personality"],
+          personalityNote: "More than just a great Team Lead, Kissna is one of the kindest people you'll meet—treating teammates like best friends, sharing knowledge generously, and helping everyone grow from day one."
         }
       ]
     },
