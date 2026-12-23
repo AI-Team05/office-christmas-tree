@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Profile — Office Christmas Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .profile-page {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 46px 18px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .profile-nav {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      background: rgba(10, 22, 44, 0.85);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .profile-card {
+      width: 100%;
+      max-width: 720px;
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(15, 29, 56, 0.9), rgba(6, 13, 28, 0.95));
+      border: 2px solid var(--ribbon-color, #fbbf24);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+    .profile-avatar {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--ribbon-color, #fbbf24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #b91c1c, #15803d);
+      font-size: 2.8rem;
+      font-weight: 800;
+      box-shadow: 0 0 30px color-mix(in srgb, var(--ribbon-color, #fbbf24) 45%, transparent);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .profile-name {
+      margin: 8px 0 4px;
+      font-family: 'Mountains of Christmas', cursive;
+      font-size: clamp(2.2rem, 5vw, 3rem);
+    }
+    .profile-role {
+      margin: 0 0 18px;
+      color: var(--gold-light);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .traits-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .trait-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+    }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 22px;
+    }
+    .info-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(4, 9, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .info-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+    }
+    .info-box p {
+      margin: 0;
+      line-height: 1.55;
+      color: #e2e8f0;
+      font-size: 0.94rem;
+    }
+    .profile-wish {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-style: italic;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="aurora"></div>
+    <div class="moon"></div>
+  </div>
+
+  <main class="profile-page">
+    <nav class="profile-nav">
+      <a class="back-link" href="index.html?skip=1">← Back to Christmas Tree</a>
+      <button class="extra-btn" id="btn-copy-link" type="button">🔗 Copy Personal Greeting Link</button>
+    </nav>
+
+    <article class="profile-card" id="profile-card">
+      <div class="profile-avatar" id="profile-avatar"></div>
+      <span class="modal-tier-badge" id="profile-tier"></span>
+      <h1 class="profile-name" id="profile-name">Loading...</h1>
+      <p class="profile-role" id="profile-role"></p>
+      <div class="traits-row" id="profile-traits"></div>
+
+      <div class="profile-grid">
+        <div class="info-box">
+          <h3>💼 Work &amp; Superpowers</h3>
+          <p id="profile-work"></p>
+        </div>
+        <div class="info-box">
+          <h3>✨ Fun Fact</h3>
+          <p id="profile-funfact"></p>
+        </div>
+      </div>
+
+      <blockquote class="profile-wish" id="profile-wish"></blockquote>
+    </article>
+  </main>
+
+  <script src="team-data.js"></script>
+  <script>
+    (() => {
+      const cfg = window.CHRISTMAS_CONFIG || { tiers: {} };
+      const params = new URLSearchParams(window.location.search);
+      const target = (params.get("member") || "").trim().toLowerCase();
+
+      let found = null;
+      let foundTier = null;
+
+      Object.values(cfg.tiers || {}).forEach((tier) => {
+        (tier.members || []).forEach((m) => {
+          const slug = (m.slug || m.name).toLowerCase();
+          if (!found && (slug === target || m.name.toLowerCase() === target)) {
+            found = m;
+            foundTier = tier;
+          }
+        });
+      });
+
+      if (!found) {
+        const firstTier = Object.values(cfg.tiers || {})[0];
+        found = firstTier?.members?.[0] || { name: "Office Star", role: "Team Member" };
+        foundTier = firstTier || { label: "Team", ribbonColor: "#fbbf24" };
+      }
+
+      document.title = `${found.name} — Office Christmas Tree`;
+      const card = document.getElementById("profile-card");
+      card.style.setProperty("--ribbon-color", foundTier.ribbonColor || "#fbbf24");
+
+      const avatar = document.getElementById("profile-avatar");
+      if (found.image) {
+        const img = document.createElement("img");
+        img.src = found.image;
+        img.alt = found.name;
+        img.onerror = () => { avatar.textContent = found.name.slice(0, 2).toUpperCase(); };
+        avatar.appendChild(img);
+      } else {
+        avatar.textContent = found.name.split(/\s+/).slice(0, 2).map((p) => p[0].toUpperCase()).join("");
+      }
+
+      document.getElementById("profile-tier").textContent = foundTier.label || "Team";
+      document.getElementById("profile-name").textContent = found.name;
+      document.getElementById("profile-role").textContent = found.role;
+      document.getElementById("profile-work").textContent = found.workInfo || "Making magic happen every day!";
+      document.getElementById("profile-funfact").textContent = found.funFact || "Spreading holiday cheer!";
+      document.getElementById("profile-wish").textContent = `“${found.wish || "Merry Christmas!"}”`;
+
+      const traitsEl = document.getElementById("profile-traits");
+      (found.personality || ["Festive", "Team Player"]).forEach((t) => {
+        const span = document.createElement("span");
+        span.className = "trait-pill";
+        span.textContent = t;
+        traitsEl.appendChild(span);
+      });
+
+      document.getElementById("btn-copy-link").addEventListener("click", async () => {
+        const firstName = found.name.split(/\s+/)[0];
+        const url = `${window.location.origin}/index.html?name=${encodeURIComponent(firstName)}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          document.getElementById("btn-copy-link").textContent = "✅ Link Copied!";
+        } catch {
+          prompt("Copy personal link:", url);
+        }
+      });
+
+      // Snowfall
+      const canvas = document.getElementById("snow-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const flakes = Array.from({ length: 85 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.5 + 1,
+        sy: Math.random() * 1 + 0.4
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          f.y += f.sy;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>

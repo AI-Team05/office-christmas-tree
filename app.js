@@ -47,6 +47,7 @@
   const modalRole = document.getElementById("modal-role");
   const modalWish = document.getElementById("modal-wish");
   const modalFunFact = document.getElementById("modal-funfact");
+  const modalProfileLink = document.getElementById("modal-profile-link");
 
   const festiveToast = document.getElementById("festive-toast");
   const toastIcon = document.getElementById("toast-icon");
@@ -253,7 +254,35 @@
     modalRole.textContent = member.role;
     modalWish.textContent = `“${member.wish || "Wishing you a joyful Christmas!"}”`;
     modalFunFact.textContent = member.funFact ? `✨ Fun fact: ${member.funFact}` : "";
+    modalProfileLink.href = `person.html?member=${encodeURIComponent(member.slug || member.name)}`;
     wishModal.hidden = false;
+  }
+
+  function createMonkeyPeek() {
+    const span = document.createElement("span");
+    span.className = "monkey-peek";
+    span.setAttribute("aria-hidden", "true");
+    span.innerHTML = `
+      <svg viewBox="0 0 64 64" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ears -->
+        <circle cx="14" cy="34" r="8" fill="#7c4a2d" />
+        <circle cx="14" cy="34" r="4.5" fill="#f3c6a5" />
+        <circle cx="50" cy="34" r="8" fill="#7c4a2d" />
+        <circle cx="50" cy="34" r="4.5" fill="#f3c6a5" />
+        <!-- Head -->
+        <circle cx="32" cy="36" r="18" fill="#7c4a2d" />
+        <ellipse cx="32" cy="40" rx="13" ry="11" fill="#f3c6a5" />
+        <!-- Eyes & Smile -->
+        <circle cx="26" cy="33" r="2.4" fill="#1e1b18" />
+        <circle cx="38" cy="33" r="2.4" fill="#1e1b18" />
+        <path d="M26 42 Q32 47 38 42" stroke="#5c2d0c" stroke-width="2" fill="none" stroke-linecap="round" />
+        <!-- Red Christmas Cap -->
+        <path d="M16 25 Q32 4 48 25 Z" fill="#dc2626" />
+        <rect x="14" y="22" width="36" height="6" rx="3" fill="#ffffff" />
+        <circle cx="49" cy="11" r="4.5" fill="#ffffff" />
+      </svg>
+    `;
+    return span;
   }
 
   function renderTree() {
@@ -294,6 +323,7 @@
 
         card.appendChild(nameEl);
         card.appendChild(roleEl);
+        card.appendChild(createMonkeyPeek());
         card.addEventListener("click", () => openWishModal(member, tier.label || tierKey));
         grid.appendChild(card);
       });
@@ -684,4 +714,11 @@
   renderTeamPhoto();
   updateCountdown2027();
   setInterval(updateCountdown2027, 1000);
+
+  if (params.get("skip") === "1") {
+    welcomeCurtain.classList.add("is-hidden");
+    mainScene.classList.add("is-revealed");
+    treeStar.classList.add("is-lit");
+    document.querySelectorAll(".tier-block").forEach((el) => el.classList.add("is-lit"));
+  }
 })();
