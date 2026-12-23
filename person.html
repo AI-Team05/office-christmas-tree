@@ -182,12 +182,18 @@
       let foundTier = null;
 
       Object.values(cfg.tiers || {}).forEach((tier) => {
-        (tier.members || []).forEach((m) => {
-          const slug = (m.slug || m.name).toLowerCase();
-          if (!found && (slug === target || m.name.toLowerCase() === target)) {
-            found = m;
-            foundTier = tier;
-          }
+        const checkList = (list, label, color) => {
+          (list || []).forEach((m) => {
+            const slug = (m.slug || m.name).toLowerCase();
+            if (!found && (slug === target || m.name.toLowerCase() === target)) {
+              found = m;
+              foundTier = { label, ribbonColor: color };
+            }
+          });
+        };
+        checkList(tier.members, tier.label, tier.ribbonColor);
+        (tier.subgroups || []).forEach((sub) => {
+          checkList(sub.members, `${tier.label} • ${sub.label}`, sub.ribbonColor || tier.ribbonColor);
         });
       });
 

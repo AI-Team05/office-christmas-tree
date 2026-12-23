@@ -154,106 +154,130 @@ window.CHRISTMAS_CONFIG = {
     team: {
       label: "Our Amazing Team",
       ribbonColor: "#10b981",
-      members: [
+      subgroups: [
         {
-          slug: "ankit-kushwaha",
-          name: "Ankit Kushwaha",
-          role: "Performance Marketing",
-          image: "",
-          wish: "Merry Christmas! Wishing you a bright and successful 2027!",
-          funFact: "Always tracking the numbers with laser focus.",
-          workInfo: "Executes paid ad campaigns, A/B tests creatives, and scales conversions.",
-          personality: ["Data-Driven", "Curious", "Focused"]
+          label: "Sales Team",
+          ribbonColor: "#f97316",
+          members: [
+            {
+              slug: "vanshika",
+              name: "Vanshika",
+              role: "Sales",
+              image: "",
+              wish: "Happy Holidays to the best office team!",
+              funFact: "Brings great energy to every client conversation.",
+              workInfo: "Connects with prospects, understands client needs, and builds lasting relationships.",
+              personality: ["Energetic", "Friendly", "Goal-Getter"]
+            },
+            {
+              slug: "nickey-sharma",
+              name: "Nickey Sharma",
+              role: "Sales",
+              image: "",
+              wish: "May your holidays sparkle with joy and celebration!",
+              funFact: "Always ready to jump in and support the team.",
+              workInfo: "Drives client outreach, follow-ups, and smooth onboarding handoffs.",
+              personality: ["Collaborative", "Proactive", "Cheerful"]
+            },
+            {
+              slug: "surbhi",
+              name: "Surbhi",
+              role: "Sales",
+              image: "",
+              wish: "Wishing you warmth, smiles, and a wonderful New Year!",
+              funFact: "Keeps the team spirit high all year round.",
+              workInfo: "Manages client consultations and helps businesses find the right solutions.",
+              personality: ["Empathetic", "Upbeat", "Dedicated"]
+            }
+          ]
         },
         {
-          slug: "vanshika",
-          name: "Vanshika",
-          role: "Sales",
-          image: "",
-          wish: "Happy Holidays to the best office team!",
-          funFact: "Brings great energy to every client conversation.",
-          workInfo: "Connects with prospects, understands client needs, and builds lasting relationships.",
-          personality: ["Energetic", "Friendly", "Goal-Getter"]
+          label: "Social Media",
+          ribbonColor: "#ec4899",
+          members: [
+            {
+              slug: "rishika",
+              name: "Rishika",
+              role: "Social Media",
+              image: "",
+              wish: "May your feed be full of festive cheer and happy moments!",
+              funFact: "Always has the sharpest creative captions ready.",
+              workInfo: "Creates engaging social posts, reels, and community engagement campaigns.",
+              personality: ["Witty", "Creative", "Expressive"]
+            },
+            {
+              slug: "diya-sood",
+              name: "Diya Sood",
+              role: "Social Media",
+              image: "",
+              wish: "Sending warm holiday wishes and creative vibes for 2027!",
+              funFact: "Brings fresh ideas to every brainstorm.",
+              workInfo: "Designs social concepts, visual storytelling, and audience-first content.",
+              personality: ["Imaginative", "Artistic", "Warm"]
+            },
+            {
+              slug: "sanvi",
+              name: "Sanvi",
+              role: "Social Media",
+              image: "",
+              wish: "Merry Christmas! Hope your holidays are cozy and bright!",
+              funFact: "Loves crafting engaging stories for the brand.",
+              workInfo: "Produces daily social content, trends research, and interactive stories.",
+              personality: ["Playful", "Observant", "Enthusiastic"]
+            },
+            {
+              slug: "payal",
+              name: "Payal",
+              role: "Social Media",
+              image: "",
+              wish: "Wishing you joy, laughter, and an amazing 2027!",
+              funFact: "Always brings positive vibes to the social squad.",
+              workInfo: "Supports campaign execution, content scheduling, and community growth.",
+              personality: ["Positive", "Team-Player", "Sparkly"]
+            }
+          ]
         },
         {
-          slug: "nickey-sharma",
-          name: "Nickey Sharma",
-          role: "Sales",
-          image: "",
-          wish: "May your holidays sparkle with joy and celebration!",
-          funFact: "Always ready to jump in and support the team.",
-          workInfo: "Drives client outreach, follow-ups, and smooth onboarding handoffs.",
-          personality: ["Collaborative", "Proactive", "Cheerful"]
+          label: "Performance Marketing",
+          ribbonColor: "#8b5cf6",
+          members: [
+            {
+              slug: "ankit-kushwaha",
+              name: "Ankit Kushwaha",
+              role: "Performance Marketing",
+              image: "",
+              wish: "Merry Christmas! Wishing you a bright and successful 2027!",
+              funFact: "Always tracking the numbers with laser focus.",
+              workInfo: "Executes paid ad campaigns, A/B tests creatives, and scales conversions.",
+              personality: ["Data-Driven", "Curious", "Focused"]
+            }
+          ]
         },
         {
-          slug: "surbhi",
-          name: "Surbhi",
-          role: "Sales",
-          image: "",
-          wish: "Wishing you warmth, smiles, and a wonderful New Year!",
-          funFact: "Keeps the team spirit high all year round.",
-          workInfo: "Manages client consultations and helps businesses find the right solutions.",
-          personality: ["Empathetic", "Upbeat", "Dedicated"]
-        },
-        {
-          slug: "piyush-mittal",
-          name: "Piyush Mittal",
-          role: "Web Developer",
-          image: "",
-          wish: "Zero bugs, fast builds, and a very Merry Christmas!",
-          funFact: "Turns coffee into clean code faster than Santa's sleigh.",
-          workInfo: "Builds responsive web experiences, interactive UI, and clean front-end architecture.",
-          personality: ["Problem-Solver", "Builder", "Tech-Savvy"]
-        },
-        {
-          slug: "sarika",
-          name: "Sarika",
-          role: "Web Developer",
-          image: "",
-          wish: "Wishing everyone pixel-perfect holidays and a great 2027!",
-          funFact: "Notices even a 1px alignment detail.",
-          workInfo: "Crafts clean layouts, smooth animations, and reliable web features.",
-          personality: ["Detail-Focused", "Creative", "Craftsperson"]
-        },
-        {
-          slug: "rishika",
-          name: "Rishika",
-          role: "Social Media",
-          image: "",
-          wish: "May your feed be full of festive cheer and happy moments!",
-          funFact: "Always has the sharpest creative captions ready.",
-          workInfo: "Creates engaging social posts, reels, and community engagement campaigns.",
-          personality: ["Witty", "Creative", "Expressive"]
-        },
-        {
-          slug: "diya-sood",
-          name: "Diya Sood",
-          role: "Social Media",
-          image: "",
-          wish: "Sending warm holiday wishes and creative vibes for 2027!",
-          funFact: "Brings fresh ideas to every brainstorm.",
-          workInfo: "Designs social concepts, visual storytelling, and audience-first content.",
-          personality: ["Imaginative", "Artistic", "Warm"]
-        },
-        {
-          slug: "sanvi",
-          name: "Sanvi",
-          role: "Social Media",
-          image: "",
-          wish: "Merry Christmas! Hope your holidays are cozy and bright!",
-          funFact: "Loves crafting engaging stories for the brand.",
-          workInfo: "Produces daily social content, trends research, and interactive stories.",
-          personality: ["Playful", "Observant", "Enthusiastic"]
-        },
-        {
-          slug: "payal",
-          name: "Payal",
-          role: "Social Media",
-          image: "",
-          wish: "Wishing you joy, laughter, and an amazing 2027!",
-          funFact: "Always brings positive vibes to the social squad.",
-          workInfo: "Supports campaign execution, content scheduling, and community growth.",
-          personality: ["Positive", "Team-Player", "Sparkly"]
+          label: "Web Developers",
+          ribbonColor: "#10b981",
+          members: [
+            {
+              slug: "piyush-mittal",
+              name: "Piyush Mittal",
+              role: "Web Developer",
+              image: "",
+              wish: "Zero bugs, fast builds, and a very Merry Christmas!",
+              funFact: "Turns coffee into clean code faster than Santa's sleigh.",
+              workInfo: "Builds responsive web experiences, interactive UI, and clean front-end architecture.",
+              personality: ["Problem-Solver", "Builder", "Tech-Savvy"]
+            },
+            {
+              slug: "sarika",
+              name: "Sarika",
+              role: "Web Developer",
+              image: "",
+              wish: "Wishing everyone pixel-perfect holidays and a great 2027!",
+              funFact: "Notices even a 1px alignment detail.",
+              workInfo: "Crafts clean layouts, smooth animations, and reliable web features.",
+              personality: ["Detail-Focused", "Creative", "Craftsperson"]
+            }
+          ]
         }
       ]
     }

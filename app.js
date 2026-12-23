@@ -285,13 +285,41 @@
     return span;
   }
 
+  function createBaubleCard(member, tierLabel, ribbonColor) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "ornament-card";
+    if (ribbonColor) {
+      card.style.setProperty("--ribbon-color", ribbonColor);
+    }
+    card.dataset.searchText = `${member.name} ${member.role} ${tierLabel}`.toLowerCase();
+    card.appendChild(createAvatarContent(member));
+
+    const nameEl = document.createElement("div");
+    nameEl.className = "ornament-name";
+    nameEl.textContent = member.name;
+
+    const roleEl = document.createElement("div");
+    roleEl.className = "ornament-role";
+    roleEl.textContent = member.role;
+
+    card.appendChild(nameEl);
+    card.appendChild(roleEl);
+    card.appendChild(createMonkeyPeek());
+    card.addEventListener("click", () => openWishModal(member, tierLabel));
+    return card;
+  }
+
   function renderTree() {
     treeTiersEl.innerHTML = "";
     const order = ["ceo", "tl", "management", "team"];
 
     order.forEach((tierKey) => {
       const tier = cfg.tiers?.[tierKey];
-      if (!tier || !Array.isArray(tier.members) || tier.members.length === 0) return;
+      if (!tier) return;
+      const hasMembers = Array.isArray(tier.members) && tier.members.length > 0;
+      const hasSubgroups = Array.isArray(tier.subgroups) && tier.subgroups.length > 0;
+      if (!hasMembers && !hasSubgroups) return;
 
       const block = document.createElement("div");
       block.className = `tier-block tier-${tierKey}`;
@@ -303,32 +331,39 @@
       label.textContent = tier.label || tierKey.toUpperCase();
       block.appendChild(label);
 
-      const grid = document.createElement("div");
-      grid.className = "tier-members";
+      if (hasSubgroups) {
+        const subgroupsWrap = document.createElement("div");
+        subgroupsWrap.className = "subgroups-wrap";
 
-      tier.members.forEach((member) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "ornament-card";
-        card.dataset.searchText = `${member.name} ${member.role} ${tier.label || ""}`.toLowerCase();
-        card.appendChild(createAvatarContent(member));
+        tier.subgroups.forEach((sub) => {
+          const subEl = document.createElement("div");
+          subEl.className = "subgroup-block";
+          subEl.style.setProperty("--ribbon-color", sub.ribbonColor || tier.ribbonColor || "#10b981");
 
-        const nameEl = document.createElement("div");
-        nameEl.className = "ornament-name";
-        nameEl.textContent = member.name;
+          const subLabel = document.createElement("div");
+          subLabel.className = "subgroup-label";
+          subLabel.textContent = sub.label;
+          subEl.appendChild(subLabel);
 
-        const roleEl = document.createElement("div");
-        roleEl.className = "ornament-role";
-        roleEl.textContent = member.role;
+          const grid = document.createElement("div");
+          grid.className = "tier-members";
+          (sub.members || []).forEach((member) => {
+            grid.appendChild(createBaubleCard(member, `${tier.label} • ${sub.label}`, sub.ribbonColor));
+          });
+          subEl.appendChild(grid);
+          subgroupsWrap.appendChild(subEl);
+        });
 
-        card.appendChild(nameEl);
-        card.appendChild(roleEl);
-        card.appendChild(createMonkeyPeek());
-        card.addEventListener("click", () => openWishModal(member, tier.label || tierKey));
-        grid.appendChild(card);
-      });
+        block.appendChild(subgroupsWrap);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "tier-members";
+        tier.members.forEach((member) => {
+          grid.appendChild(createBaubleCard(member, tier.label || tierKey, tier.ribbonColor));
+        });
+        block.appendChild(grid);
+      }
 
-      block.appendChild(grid);
       treeTiersEl.appendChild(block);
     });
   }
@@ -345,6 +380,10 @@
           tierVisible++;
           visibleCount++;
         }
+      });
+      block.querySelectorAll(".subgroup-block").forEach((sub) => {
+        const subHasVisible = sub.querySelectorAll(".ornament-card:not(.is-hidden-by-search)").length > 0;
+        sub.style.display = subHasVisible ? "" : "none";
       });
       block.style.display = tierVisible > 0 ? "" : "none";
     });
