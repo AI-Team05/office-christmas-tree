@@ -51,7 +51,7 @@ window.CHRISTMAS_CONFIG = {
           slug: "shaily-gupta",
           name: "Shaily Gupta",
           role: "CEO",
-          image: "",
+          image: "images/shaily.jpg",
           wish: "Thank you for an incredible year of dedication, creativity, and teamwork. Merry Christmas!",
           funFact: "Always brings inspiring energy and big ideas to every team huddle.",
           profileFunFact: "Keeps a notebook full of 2027 moonshot ideas and loves spontaneous chai breaks.",
