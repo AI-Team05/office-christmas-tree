@@ -213,44 +213,48 @@ window.CHRISTMAS_CONFIG = {
               name: "Rishika",
               role: "Social Media",
               image: "",
-              wish: "May your feed be full of festive cheer and happy moments!",
+              wish: "Hope you continue learning, exploring new opportunities, building your skills, and achieving great success in 2027!",
               funFact: "Always has the sharpest creative captions ready.",
-          profileFunFact: "Can brainstorm ten catchy hooks in under two minutes.",
-              workInfo: "Creates engaging social posts, reels, and community engagement campaigns.",
-              personality: ["Witty", "Creative", "Expressive"]
+              profileFunFact: "Picked up the Social Media ropes remarkably fast and gets along effortlessly with everyone.",
+              workInfo: "A quick learner who adapted rapidly and already handles Social Media projects with confidence and curiosity.",
+              personality: ["Quick Learner", "Friendly", "Approachable", "Positive Energy"],
+              personalityNote: "Though Rishika joined relatively recently, her approachable nature, willingness to understand things, and positive energy make her a wonderful addition to the Social Media Team."
             },
             {
               slug: "diya-sood",
               name: "Diya Sood",
               role: "Social Media",
               image: "",
-              wish: "Sending warm holiday wishes and creative vibes for 2027!",
+              wish: "Hope you continue to shine, take on new challenges, and achieve great things in 2027!",
               funFact: "Brings fresh ideas to every brainstorm.",
-          profileFunFact: "Turns everyday office moments into aesthetic moodboards.",
-              workInfo: "Designs social concepts, visual storytelling, and audience-first content.",
-              personality: ["Imaginative", "Artistic", "Warm"]
+              profileFunFact: "Always ahead of time with her tasks—while secretly being the cutest, most talkative, and slightly mischievous spark in the room!",
+              workInfo: "Always ahead of deadlines—keeps everything organised, maintains proper updates, and ensures Social Media workflows run smoothly.",
+              personality: ["Organised", "Ahead of Time", "Talkative", "Mischievous"],
+              personalityNote: "Responsible and super efficient, Diya balances flawless organisation with a cute, lively, talkative, and playfully mischievous energy that keeps the whole team smiling."
             },
             {
               slug: "sanvi",
-              name: "Sanvi",
+              name: "Saanvi",
               role: "Social Media",
               image: "",
-              wish: "Merry Christmas! Hope your holidays are cozy and bright!",
+              wish: "Keep building confidence, exploring new things, and growing both personally and professionally—wishing you lots of success in 2027!",
               funFact: "Loves crafting engaging stories for the brand.",
-          profileFunFact: "Always knows which meme format fits the moment best.",
-              workInfo: "Produces daily social content, trends research, and interactive stories.",
-              personality: ["Playful", "Observant", "Enthusiastic"]
+              profileFunFact: "Even though she's a little quiet, her dedication and on-time work speak volumes!",
+              workInfo: "Sincere and responsible—completes every assigned task on time and always steps up for new responsibilities without ever saying no.",
+              personality: ["Sweet", "Sincere", "Soft-Spoken", "Dedicated"],
+              personalityNote: "Saanvi is a very sweet, shy, and soft-spoken teammate whose quiet dedication and willingness to contribute make a huge impact every day."
             },
             {
               slug: "payal",
               name: "Payal",
               role: "Social Media",
               image: "",
-              wish: "Wishing you joy, laughter, and an amazing 2027!",
+              wish: "Keep smiling, learning, achieving new milestones, and growing in your career in 2027!",
               funFact: "Always brings positive vibes to the social squad.",
-          profileFunFact: "Keeps a stash of festive stickers and emojis for every team chat.",
-              workInfo: "Supports campaign execution, content scheduling, and community growth.",
-              personality: ["Positive", "Team-Player", "Sparkly"]
+              profileFunFact: "One of the funniest and most innocent people on the team—guaranteed to make any workday brighter!",
+              workInfo: "Dedicated and sincere toward her work, balancing fun and responsibilities with ease.",
+              personality: ["Funny", "Innocent", "Cheerful", "Dedicated"],
+              personalityNote: "Payal has a simple, genuine, and cheerful personality that makes the workplace so much more enjoyable, pairing innocent humor with sincere work ethic."
             }
           ]
         },
