@@ -125,12 +125,35 @@
     playBellNote(1046.5, now + 0.18, 1.4, 0.13);
   }
 
-  function playSleighPassage() {
+  function playJingleBellsRingtone() {
     ensureAudio();
     if (!soundEnabled || !audioCtx) return;
+
     const now = audioCtx.currentTime + 0.05;
-    for (let t = 0; t < 4.2; t += 0.36) {
-      playSleighShake(now + t, 0.15, t % 0.72 === 0 ? 0.055 : 0.032);
+    const C5 = 523.25;
+    const D5 = 587.33;
+    const E5 = 659.25;
+    const F5 = 698.46;
+    const G5 = 783.99;
+
+    // Classic Jingle Bells ringtone chorus
+    const notes = [
+      [E5, 0.00, 0.22], [E5, 0.24, 0.22], [E5, 0.48, 0.44],
+      [E5, 0.96, 0.22], [E5, 1.20, 0.22], [E5, 1.44, 0.44],
+      [E5, 1.92, 0.22], [G5, 2.16, 0.22], [C5, 2.40, 0.32], [D5, 2.74, 0.14], [E5, 2.90, 0.75],
+      [F5, 3.76, 0.22], [F5, 4.00, 0.22], [F5, 4.24, 0.32], [F5, 4.58, 0.14],
+      [F5, 4.74, 0.22], [E5, 4.98, 0.22], [E5, 5.22, 0.22], [E5, 5.46, 0.12], [E5, 5.60, 0.12],
+      [E5, 5.74, 0.22], [D5, 5.98, 0.22], [D5, 6.22, 0.22], [E5, 6.46, 0.22],
+      [D5, 6.70, 0.42], [G5, 7.16, 0.65]
+    ];
+
+    notes.forEach(([freq, offset, dur]) => {
+      playBellNote(freq, now + offset, dur + 0.25, 0.15);
+    });
+
+    // Crisp sleigh-bell rhythm underneath
+    for (let t = 0; t < 7.2; t += 0.48) {
+      playSleighShake(now + t, 0.14, 0.04);
     }
   }
 
@@ -411,9 +434,9 @@
     fallingGift.classList.remove("is-dropping");
     void santaStage.offsetWidth;
 
-    // 1. Santa crosses the clouds
+    // 1. Santa crosses the clouds + Jingle Bells ringtone
     santaStage.classList.add("is-active");
-    playSleighPassage();
+    playJingleBellsRingtone();
 
     // 2. Santa drops the gift
     sequenceTimers.push(
@@ -736,7 +759,7 @@
     soundEnabled = !soundEnabled;
     soundIcon.textContent = soundEnabled ? "🔊" : "🔇";
     soundLabel.textContent = soundEnabled ? "Sound On" : "Sound Off";
-    if (soundEnabled) playSoftChime(880);
+    if (soundEnabled) playJingleBellsRingtone();
   });
 
   modalBackdrop.addEventListener("click", () => { wishModal.hidden = true; });
