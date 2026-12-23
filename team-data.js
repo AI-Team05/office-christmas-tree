@@ -19,7 +19,7 @@ window.CHRISTMAS_CONFIG = {
   // Finale Group / Team Photo
   // Put your real photo in images/team-photo.jpg, or leave as "" for the festive placeholder
   teamPhoto: {
-    image: "",
+    image: "images/team-photo.jpg",
     caption: "Our Amazing Office Crew — Ready for an Incredible 2027!"
   },
 
