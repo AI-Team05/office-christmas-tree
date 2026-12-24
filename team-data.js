@@ -55,11 +55,12 @@ window.CHRISTMAS_CONFIG = {
           name: "Shaily Gupta",
           role: "CEO",
           image: "images/shaily.jpg",
-          wish: "Thank you for an incredible year of dedication, creativity, and teamwork. Merry Christmas!",
+          wish: "Ma’am — We really appreciate everything you do for us. Your support, patience, and guidance mean a lot. We feel lucky to have a boss who not only leads but also understands and encourages her team!",
           funFact: "Always brings inspiring energy and big ideas to every team huddle.",
           profileFunFact: "Keeps a notebook full of 2027 moonshot ideas and loves spontaneous chai breaks.",
-          workInfo: "Leads company vision, strategy, and culture—guiding every department toward bold milestones.",
-          personality: ["Visionary", "Encouraging", "Creative Thinker"]
+          workInfo: "Leads with support, patience, and clear guidance—not just directing the company, but truly understanding and encouraging her entire team.",
+          personality: ["Supportive", "Patient", "Encouraging", "True Leader"],
+          personalityNote: "Shaily Ma’am is a boss who genuinely understands and encourages her team every step of the way, balancing leadership with warmth and patience."
         },
         {
           slug: "ishaan-narang",
@@ -149,8 +150,9 @@ window.CHRISTMAS_CONFIG = {
           wish: "Wishing everyone peaceful holidays and a bright start to 2027!",
           funFact: "Always there with a helping hand and a warm greeting.",
           profileFunFact: "Brings the best festive vibes and keeps everyone smiling during busy weeks.",
-          workInfo: "Manages talent operations, onboarding, and everyday team wellbeing.",
-          personality: ["Kind", "Approachable", "Dependable"]
+          workInfo: "Manages talent operations, onboarding, and everyday team wellbeing with a heart that never hesitates to help.",
+          personality: ["Sweet by Heart", "Sunshine", "Chatterbox", "Helpful"],
+          personalityNote: "Sweet by heart, sunshine by nature, a chatterbox by choice, and a heart that never hesitates to help—Anjali has an unforgettable personality. Kindness and happiness wrapped in one beautiful soul!"
         },
         {
           slug: "kashish-singh",
@@ -159,9 +161,10 @@ window.CHRISTMAS_CONFIG = {
           image: "",
           wish: "May your calendar be clear and your holidays full of joy!",
           funFact: "Keeps every schedule running like clockwork.",
-          profileFunFact: "Can coordinate three back-to-back meetings without spilling a drop of coffee.",
-          workInfo: "Coordinates executive workflows, project timelines, and cross-team communication.",
-          personality: ["Detail-Oriented", "Calm", "Multitasker"]
+          profileFunFact: "She may not talk much, but her lovely smile and positive presence speak for themselves!",
+          workInfo: "Quick to understand things and handles all her responsibilities, executive workflows, and project timelines really well.",
+          personality: ["Calm", "Cheerful", "Lovely Smile", "Composed"],
+          personalityNote: "A calm and cheerful person who always carries a lovely smile. It's lovely having someone with such a sweet, composed personality and positive presence around!"
         }
       ]
     },
@@ -216,7 +219,7 @@ window.CHRISTMAS_CONFIG = {
               slug: "rishika",
               name: "Rishika",
               role: "Social Media",
-              image: "",
+              image: "images/rishika.jpeg",
               wish: "Hope you continue learning, exploring new opportunities, building your skills, and achieving great success in 2027!",
               funFact: "Always has the sharpest creative captions ready.",
               profileFunFact: "Picked up the Social Media ropes remarkably fast and gets along effortlessly with everyone.",
