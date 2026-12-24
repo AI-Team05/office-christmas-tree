@@ -489,6 +489,10 @@ body {
   font-weight: 600;
 }
 
+.extra-btn[hidden] {
+  display: none;
+}
+
 .extra-btn {
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;

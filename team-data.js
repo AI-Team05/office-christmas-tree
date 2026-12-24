@@ -26,11 +26,11 @@ window.CHRISTMAS_CONFIG = {
   // Currently "local" (browser localStorage). To share wishes across all teammates' devices:
   // Set provider to "supabase" (or "firebase") and paste your free project URL & key below.
   wishWall: {
-    provider: "local", // "local" | "supabase" | "firebase"
+    provider: "firebase", // "local" | "supabase" | "firebase"
     supabaseUrl: "",
     supabaseAnonKey: "",
     supabaseTable: "wishes",
-    firebaseDbUrl: ""
+    firebaseDbUrl: "https://office-christmas-tree-default-rtdb.firebaseio.com"
   },
 
   secretSantaMessages: [
